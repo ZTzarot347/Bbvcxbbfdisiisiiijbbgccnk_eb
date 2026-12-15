@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Book Inggrisku — E-Book Bahasa Inggris Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            DEFAULT: '#4FA6ED',
+                            dark: '#2D85CE',
+                            light: '#EAF5FE',
+                            deep: '#0F172A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            },
+            darkMode: 'class'
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ===== 3D FLIP CARD ===== */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes float-blob {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, -30px) scale(1.08); }
+        }
+        @keyframes float-blob-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, 30px) scale(1.15); }
+        }
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        @keyframes wave {
+            0%, 100% { height: 20%; }
+            50% { height: 100%; }
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scale-in {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.25; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.4); }
+        }
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .blob-1 { animation: float-blob 14s ease-in-out infinite; }
+        .blob-2 { animation: float-blob-2 18s ease-in-out infinite; }
+        .blob-3 { animation: float-blob 22s ease-in-out infinite; }
+        .float-slow { animation: float-slow 5s ease-in-out infinite; }
+        .sparkle { animation: sparkle 3s ease-in-out infinite; }
+        .animate-fade-up { animation: fade-in-up 0.5s ease-out both; }
+        .animate-scale-in { animation: scale-in 0.4s ease-out both; }
+
+        /* ===== GRADIENT TEXT ===== */
+        .text-gradient {
+            background: linear-gradient(135deg, #4FA6ED 0%, #8B5CF6 50%, #4FA6ED 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-shift 6s ease infinite;
+        }
+
+        /* ===== NOISE OVERLAY ===== */
+        .noise-overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0.035;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ===== CARD GLOW BORDER ===== */
+        .card-glow {
+            position: relative;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+        }
+        .card-glow::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, #4FA6ED, #8B5CF6, #10B981, #4FA6ED);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            animation: gradient-shift 4s ease infinite;
+            pointer-events: none;
+        }
+        .card-glow:hover::before { opacity: 1; }
+        .card-glow:hover { transform: translateY(-6px); }
+
+        /* ===== BOOK COVER 3D TILT ===== */
+        .book-3d { perspective: 600px; }
+        .book-3d-inner {
+            transform-style: preserve-3d;
+            transform: rotateY(-18deg) rotateX(2deg);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-glow:hover .book-3d-inner {
+            transform: rotateY(0deg) rotateX(0deg);
+        }
+
+        /* ===== SHIMMER BUTTON ===== */
+        .shimmer-btn { position: relative; overflow: hidden; }
+        .shimmer-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: translateX(-100%);
+        }
+        .shimmer-btn:hover::after { animation: shimmer 0.9s ease; }
+
+        /* ===== WAVEFORM ===== */
+        .wave-bar {
+            width: 4px;
+            background: linear-gradient(to top, #4FA6ED, #8B5CF6);
+            border-radius: 999px;
+            animation: wave 0.8s ease-in-out infinite;
+            min-height: 6px;
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-piece {
+            position: absolute;
+            top: 0;
+            width: 10px;
+            height: 14px;
+            border-radius: 2px;
+            animation: confetti-fall 2.2s linear forwards;
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ===== FOCUS VISIBLE ===== */
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 2px solid #4FA6ED;
+            outline-offset: 2px;
+        }
+
+        /* ===== MIC ACTIVE RING ===== */
+        .mic-recording::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: #4FA6ED;
+            animation: pulse-ring 1.2s ease-out infinite;
+            z-index: -1;
+        }
+    </style>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#4FA6ED">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="E-Book Inggrisku">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" href="icons/icon-192.png">
+</head>
+<body class="bg-[#F8FAFC] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-brand selection:text-white transition-colors duration-300">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl sticky top-0 z-30 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-dark via-brand to-purple-500 flex items-center justify-center text-white shadow-lg shadow-brand/30 relative overflow-hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                    </svg>
+                    <div class="absolute inset-0 shimmer-btn"></div>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">E-Book<span class="text-brand">Inggrisku</span></span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center flex-1 max-w-xs relative">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="text" id="search-input-desktop" oninput="handleSearch(this.value)" placeholder="Cari topik e-book..." class="w-full pl-9 pr-9 py-1.5 text-sm bg-slate-100/80 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 rounded-full focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:border-brand focus:ring-2 focus:ring-brand/20 transition-all dark:text-white">
+                <button onclick="clearSearch()" class="absolute right-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hidden" id="clear-search-btn" aria-label="Hapus pencarian">✕</button>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="toggleDarkMode()" aria-label="Mode Gelap" title="Ganti Tema (T)" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 flex items-center justify-center hover:bg-brand-light dark:hover:bg-slate-700 transition-all hover:scale-105">
+                    <span id="theme-icon">🌙</span>
+                </button>
+                <button onclick="openFileManager()" class="text-xs font-semibold bg-slate-900 dark:bg-brand hover:bg-brand dark:hover:bg-brand-dark text-white px-3.5 py-2 rounded-full transition-all flex items-center gap-1.5 shadow-lg shadow-slate-900/20 dark:shadow-brand/30 hover:scale-105">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                    <span>Kelola PDF & Audio</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20">
+
+        <!-- ===== HERO ===== -->
+        <section class="relative mb-10 rounded-3xl overflow-hidden border border-slate-200/70 dark:border-slate-800 bg-gradient-to-br from-white via-sky-50/40 to-purple-50/40 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 p-6 sm:p-8 lg:p-12 shadow-xl shadow-slate-900/5">
+            <!-- Animated background blobs -->
+            <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand/20 dark:bg-brand/10 blur-3xl blob-1 pointer-events-none"></div>
+            <div class="absolute -left-24 -bottom-24 w-80 h-80 rounded-full bg-purple-400/20 dark:bg-purple-500/10 blur-3xl blob-2 pointer-events-none"></div>
+            <div class="absolute right-1/3 top-1/2 w-72 h-72 rounded-full bg-cyan-300/15 dark:bg-cyan-500/5 blur-3xl blob-3 pointer-events-none"></div>
+            <div class="noise-overlay"></div>
+
+            <!-- Decorative sparkles -->
+            <div class="absolute top-8 right-12 w-1.5 h-1.5 rounded-full bg-brand sparkle pointer-events-none" style="animation-delay: 0s"></div>
+            <div class="absolute top-24 right-1/4 w-2 h-2 rounded-full bg-purple-400 sparkle pointer-events-none" style="animation-delay: 0.8s"></div>
+            <div class="absolute bottom-12 right-1/3 w-1.5 h-1.5 rounded-full bg-cyan-400 sparkle pointer-events-none" style="animation-delay: 1.6s"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+                <!-- Left: Copy -->
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 dark:bg-brand/20 backdrop-blur-sm border border-brand/20 text-brand-dark dark:text-brand text-xs font-bold mb-4 shadow-sm">
+                        <span class="relative flex h-2 w-2">
+                            <span class="absolute inline-flex h-full w-full rounded-full bg-brand opacity-75 animate-ping"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand"></span>
+                        </span>
+                        <span>E-Book + Audio Karaoke + Kuis Interaktif</span>
+                    </div>
+
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-4">
+                        Belajar Bahasa Inggris<br>
+                        <span class="text-gradient">Lebih Cepat &amp; Menyenangkan</span>
+                    </h1>
+
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-lg">
+                        Koleksi panduan praktis dengan audio karaoke, latihan bicara bersuara, flashcard 3D, dan kuis interaktif. Semua progres Anda tersimpan otomatis di perangkat ini.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="scrollToCarousel()" class="shimmer-btn px-6 py-3 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-brand to-purple-600 hover:from-brand-dark hover:to-purple-700 shadow-lg shadow-brand/30 hover:shadow-xl hover:shadow-brand/40 transition-all hover:scale-105 flex items-center gap-2">
+                            <span>Jelajahi Koleksi</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                        <button onclick="openFileManager()" class="px-6 py-3 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand hover:text-brand transition-all flex items-center gap-2">
+                            📎 Pasang PDF & Audio
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Progress Stats with SVG rings -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                    <div class="bg-white/80 dark:bg-slate-800/70 backdrop-blur-sm border border-slate-200/70 dark:border-slate-700 rounded-2xl p-3 sm:p-4 text-center shadow-lg shadow-slate-900/5 hover:-translate-y-1 transition-transform">
+                        <div class="relative w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-2">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                <circle cx="18" cy="18" r="15.5" fill="none" stroke="currentColor" stroke-width="3" class="text-slate-200 dark:text-slate-700"></circle>
+                                <circle id="ring-completed" cx="18" cy="18" r="15.5" fill="none" stroke="url(#grad-blue)" stroke-width="3" stroke-linecap="round" stroke-dasharray="97.4" stroke-dashoffset="97.4" class="transition-all duration-1000 ease-out"></circle>
+                                <defs>
+                                    <linearGradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#4FA6ED"/>
+                                        <stop offset="100%" stop-color="#8B5CF6"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <span id="stat-completed-count" class="absolute inset-0 flex items-center justify-center font-display font-extrabold text-sm sm:text-base text-brand">0/5</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400">Modul Lulus</p>
+                    </div>
+
+                    <div class="bg-white/80 dark:bg-slate-800/70 backdrop-blur-sm border border-slate-200/70 dark:border-slate-700 rounded-2xl p-3 sm:p-4 text-center shadow-lg shadow-slate-900/5 hover:-translate-y-1 transition-transform">
+                        <div class="text-2xl sm:text-3xl mb-1">🔥</div>
+                        <p id="stat-streak-count" class="font-display font-extrabold text-xl sm:text-2xl text-orange-500">1</p>
+                        <p class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Hari Beruntun</p>
+                    </div>
+
+                    <div class="bg-white/80 dark:bg-slate-800/70 backdrop-blur-sm border border-slate-200/70 dark:border-slate-700 rounded-2xl p-3 sm:p-4 text-center shadow-lg shadow-slate-900/5 hover:-translate-y-1 transition-transform">
+                        <div class="text-2xl sm:text-3xl mb-1">🏆</div>
+                        <p id="stat-total-score" class="font-display font-extrabold text-xl sm:text-2xl text-emerald-500">0</p>
+                        <p class="text-[11px] sm:text-xs font-semibold text-slate-600 dark:text-slate-400 mt-0.5">Total Poin</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Search -->
+        <div class="md:hidden mb-4 relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="text" id="search-input-mobile" oninput="handleSearch(this.value)" placeholder="Cari judul atau topik e-book..." class="w-full pl-10 pr-10 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 shadow-sm dark:text-white">
+        </div>
+
+        <!-- Filters + Carousel Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5" id="carousel-section">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="category-filters">
+                <button data-category="Semua" class="filter-btn active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brand text-white shadow-md shadow-brand/30">Semua Koleksi</button>
+                <button data-category="Grammar" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand hover:text-brand">Grammar</button>
+                <button data-category="Percakapan" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand hover:text-brand">Percakapan</button>
+                <button data-category="Kerja Luar Negeri" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand hover:text-brand">Kerja Luar Negeri</button>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-2 shrink-0">
+                <span id="slide-counter" class="text-xs font-semibold text-slate-500 dark:text-slate-400 mr-2 tabular-nums">1 / 5</span>
+                <button id="prev-btn" aria-label="Sebelumnya" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white hover:border-brand transition-all disabled:opacity-40 disabled:pointer-events-none shadow-sm hover:scale-105">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button id="next-btn" aria-label="Berikutnya" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-brand hover:text-white hover:border-brand transition-all disabled:opacity-40 disabled:pointer-events-none shadow-sm hover:scale-105">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Carousel -->
+        <div class="relative" id="carousel-wrapper">
+            <div id="carousel-viewport" class="overflow-hidden rounded-3xl py-1 touch-pan-y">
+                <div id="carousel-track" class="flex transition-transform duration-500 ease-out will-change-transform"></div>
+            </div>
+
+            <div id="empty-search-state" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-3xl">🔍</div>
+                <p class="font-display font-bold text-slate-800 dark:text-white text-base">E-Book tidak ditemukan</p>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Coba kata kunci lain atau pilih kategori "Semua Koleksi".</p>
+                <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-brand text-white hover:bg-brand-dark">Reset Pencarian</button>
+            </div>
+
+            <div class="mt-6 flex flex-col items-center gap-4">
+                <div id="carousel-dots" class="flex items-center justify-center gap-2"></div>
+
+                <div class="flex sm:hidden items-center gap-4">
+                    <button id="mobile-prev-btn" aria-label="Sebelumnya" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-700 dark:text-slate-200 active:bg-brand active:text-white disabled:opacity-40">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <span id="mobile-slide-counter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">Geser kartu • 1/5</span>
+                    <button id="mobile-next-btn" aria-label="Berikutnya" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-center text-slate-700 dark:text-slate-200 active:bg-brand active:text-white disabled:opacity-40">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials + FAQ -->
+        <section class="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 hover:shadow-lg transition-shadow">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-light dark:bg-brand/20 px-2.5 py-1 rounded-full">Pengalaman Pembaca</span>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white mt-2.5 mb-4">Terbantu Lolos Kerja &amp; Lancar Bicara</h2>
+                <div class="space-y-3">
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 hover:border-brand/30 transition-colors">
+                        <div class="flex gap-1 mb-2 text-amber-400 text-xs">★★★★★</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic">"Materi Perhotelan &amp; Restoran sangat membantu waktu interview user hotel di Timur Tengah. Fitur audionya bikin pelafalan saya jauh lebih percaya diri."</p>
+                        <p class="text-xs font-bold text-slate-900 dark:text-white mt-2">— Rian Pratama, Staff F&amp;B Service</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 hover:border-brand/30 transition-colors">
+                        <div class="flex gap-1 mb-2 text-amber-400 text-xs">★★★★★</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 italic">"Modul Caregiver bahasanya sopan dan langsung ke situasi merawat lansia sehari-hari. Bisa belajar lewat HP sambil istirahat."</p>
+                        <p class="text-xs font-bold text-slate-900 dark:text-white mt-2">— Siti Rahmawati, Calon Caregiver</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 hover:shadow-lg transition-shadow">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-light dark:bg-brand/20 px-2.5 py-1 rounded-full">Tanya Jawab</span>
+                <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white mt-2.5 mb-4">Pertanyaan yang Sering Diajukan</h2>
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                        <p class="font-bold text-slate-900 dark:text-white">Apakah cocok untuk pemula dari nol?</p>
+                        <p class="text-slate-600 dark:text-slate-300 mt-1">Ya, semua contoh kalimat dilengkapi arti bahasa Indonesia dan audio pengucapan dengan tempo 0.5x hingga 1.25x.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                        <p class="font-bold text-slate-900 dark:text-white">Bagaimana cara membuka file PDF dan Audio lengkap?</p>
+                        <p class="text-slate-600 dark:text-slate-300 mt-1">Klik tombol <strong>Baca PDF</strong> pada kartu e-book atau hubungi admin melalui tombol WhatsApp.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+                        <p class="font-bold text-slate-900 dark:text-white">Apakah progres saya tersimpan?</p>
+                        <p class="text-slate-600 dark:text-slate-300 mt-1">Ya. Progres, skor kuis, streak, dan pencapaian tersimpan di browser Anda secara otomatis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/6281234567890?text=Halo%20Admin%20E-Book%20Inggrisku%2C%20saya%20ingin%20tanya%20tentang%20E-Book%20Bahasa%20Inggris." target="_blank" rel="noopener noreferrer" aria-label="Hubungi via WhatsApp" class="fixed bottom-5 right-5 z-40 bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-3 rounded-full shadow-lg shadow-emerald-500/40 flex items-center gap-2 transition-all hover:scale-110 hover:shadow-xl">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="text-xs font-bold hidden sm:inline">Tanya Admin WA</span>
+    </a>
+
+    <!-- ===================== PREVIEW MODAL ===================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm transition-opacity duration-200">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-800 transform transition-all duration-300 scale-95 opacity-0 flex flex-col max-h-[92vh]" id="preview-modal-card">
+
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-slate-50 to-brand-light/40 dark:from-slate-800/80 dark:to-brand/10 px-5 py-4 border-b border-slate-200/80 dark:border-slate-700 flex items-center justify-between shrink-0">
+                <div class="min-w-0">
+                    <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-light dark:bg-brand/20 px-2.5 py-0.5 rounded-full">Kategori</span>
+                    <h3 id="modal-title" class="font-display font-bold text-base sm:text-xl text-slate-900 dark:text-white mt-1 truncate">Judul E-Book</h3>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="changeVocabFontSize(-1)" title="Perkecil Huruf" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-bold text-slate-600 dark:text-slate-200 hover:bg-slate-50 transition-colors">A-</button>
+                    <button onclick="changeVocabFontSize(1)" title="Perbesar Huruf" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs font-bold text-slate-600 dark:text-slate-200 hover:bg-slate-50 transition-colors">A+</button>
+                    <button id="close-modal-btn" aria-label="Tutup" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-200 hover:text-slate-800 hover:rotate-90 transition-all ml-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="px-4 sm:px-5 pt-2 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-1 sm:gap-2 shrink-0 overflow-x-auto no-scrollbar">
+                <button onclick="switchModalTab('vocab')" id="tab-btn-vocab" class="modal-tab-btn px-3 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-brand text-brand transition-colors shrink-0">Materi &amp; Audio</button>
+                <button onclick="switchModalTab('speak')" id="tab-btn-speak" class="modal-tab-btn px-3 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 transition-colors shrink-0">🎙️ Latihan Bicara</button>
+                <button onclick="switchModalTab('flashcard')" id="tab-btn-flashcard" class="modal-tab-btn px-3 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 transition-colors shrink-0">Kartu Flashcard</button>
+                <button onclick="switchModalTab('quiz')" id="tab-btn-quiz" class="modal-tab-btn px-3 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 transition-colors shrink-0">Latihan Kuis</button>
+                <button onclick="switchModalTab('pdf')" id="tab-btn-pdf" class="modal-tab-btn px-3 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 transition-colors shrink-0 flex items-center gap-1.5">
+                    <span>Baca PDF</span>
+                    <span id="tab-pdf-badge" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+
+                <!-- TAB 1: Vocab -->
+                <div id="modal-tab-vocab" class="space-y-4">
+                    <div class="bg-gradient-to-br from-brand-light/80 to-purple-50/60 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl p-3.5 border border-brand/20">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand to-purple-500 text-white flex items-center justify-center shadow-md shadow-brand/30">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                </span>
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Audio Pengucapan</p>
+                                    <p id="audio-source-label" class="text-[11px] text-slate-500 dark:text-slate-400">Mode Sorot Teks Otomatis</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-0.5 bg-white dark:bg-slate-700 px-1.5 py-1 rounded-lg border border-slate-200 dark:border-slate-600">
+                                <span class="text-[10px] text-slate-500 dark:text-slate-300 mr-1">Tempo:</span>
+                                <button onclick="setAudioSpeed(0.5)" id="speed-05" class="px-1.5 py-0.5 rounded text-[10px] font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600">0.5×</button>
+                                <button onclick="setAudioSpeed(0.75)" id="speed-075" class="px-1.5 py-0.5 rounded text-[10px] font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600">0.75×</button>
+                                <button onclick="setAudioSpeed(1.0)" id="speed-10" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-brand text-white">1×</button>
+                                <button onclick="setAudioSpeed(1.25)" id="speed-125" class="px-1.5 py-0.5 rounded text-[10px] font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600">1.25×</button>
+                            </div>
+                        </div>
+
+                        <div id="html5-audio-wrapper" class="hidden mt-2">
+                            <audio id="modal-audio-player" controls class="w-full h-10 rounded-lg"></audio>
+                        </div>
+
+                        <div id="tts-audio-wrapper" class="mt-2 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 p-2.5 rounded-xl border border-slate-200/80 dark:border-slate-700">
+                            <span class="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand animate-pulse"></span>
+                                Baris kalimat otomatis menyala saat dibacakan
+                            </span>
+                            <button onclick="playAllVocabKaraoke()" class="shrink-0 px-3 py-1.5 rounded-lg bg-gradient-to-r from-brand to-purple-500 hover:from-brand-dark hover:to-purple-600 text-white text-xs font-semibold flex items-center gap-1 shadow-md shadow-brand/30 hover:scale-105 transition-all">▶ Putar Semua</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-700 text-white text-xs sm:text-sm">
+                                    <th class="py-2.5 px-3.5 font-semibold w-1/2">Bahasa Inggris</th>
+                                    <th class="py-2.5 px-3.5 font-semibold w-1/2 border-l border-slate-700">Terjemahan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal-vocab-body" class="divide-y divide-slate-200 dark:divide-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Speak -->
+                <div id="modal-tab-speak" class="hidden space-y-4">
+                    <div class="bg-gradient-to-br from-slate-50 to-brand-light/30 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 text-center space-y-4">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-light dark:bg-brand/20 px-3 py-1 rounded-full">🎙️ Uji Pelafalan</span>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Dengarkan contoh, lalu tekan mikrofon dan ucapkan kalimat di bawah:</p>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-sm">
+                            <p id="speak-target-en" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white">She goes to work every morning.</p>
+                            <p id="speak-target-id" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dia pergi bekerja setiap pagi.</p>
+                        </div>
+
+                        <!-- Waveform (hidden until recording) -->
+                        <div id="waveform" class="hidden items-center justify-center gap-1 h-14">
+                            <div class="wave-bar" style="animation-delay: 0s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.1s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.2s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.3s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.4s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.3s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.2s"></div>
+                            <div class="wave-bar" style="animation-delay: 0.1s"></div>
+                            <div class="wave-bar" style="animation-delay: 0s"></div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <button onclick="listenTargetPhrase()" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-brand-light dark:bg-slate-700 text-brand-dark dark:text-white hover:bg-brand hover:text-white transition-colors">🔊 Dengar Contoh</button>
+                            <button id="mic-record-btn" onclick="startSpeechCheck()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-brand to-purple-500 hover:from-brand-dark hover:to-purple-600 text-white shadow-lg shadow-brand/30 flex items-center gap-2 transition-all hover:scale-105">
+                                <span>🎙️ Mulai Bicara</span>
+                            </button>
+                        </div>
+
+                        <div id="speech-result-box" class="hidden p-3.5 rounded-xl text-xs text-left space-y-1.5"></div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-700">
+                            <button onclick="changeSpeakPhrase(-1)" class="text-xs font-semibold text-slate-500 hover:text-brand transition-colors">← Sebelumnya</button>
+                            <span id="speak-counter" class="text-xs font-bold text-slate-500">1 / 5</span>
+                            <button onclick="changeSpeakPhrase(1)" class="text-xs font-semibold text-slate-500 hover:text-brand transition-colors">Berikutnya →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: Flashcard -->
+                <div id="modal-tab-flashcard" class="hidden space-y-4">
+                    <div class="text-center">
+                        <p class="text-xs text-slate-500">Ketuk kartu untuk membalik &amp; melihat artinya</p>
+                    </div>
+
+                    <div onclick="flipFlashcard()" class="perspective-1000 w-full h-56 cursor-pointer select-none">
+                        <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-700 transform-style-3d">
+                            <div class="absolute inset-0 backface-hidden bg-gradient-to-br from-brand via-brand-dark to-purple-600 text-white rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                                <span class="text-[11px] uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full font-semibold mb-3">Bahasa Inggris</span>
+                                <p id="fc-en-text" class="font-display font-bold text-lg sm:text-2xl leading-snug">Hello!</p>
+                                <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="mt-4 px-3.5 py-1.5 rounded-full bg-white text-brand-dark text-xs font-bold flex items-center gap-1.5 shadow-sm hover:scale-110 transition-transform">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                    Dengarkan
+                                </button>
+                            </div>
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-xl">
+                                <span class="text-[11px] uppercase tracking-widest bg-brand/30 text-brand px-3 py-1 rounded-full font-semibold mb-3">Arti Bahasa Indonesia</span>
+                                <p id="fc-id-text" class="font-display font-semibold text-base sm:text-xl leading-relaxed text-slate-100">Halo!</p>
+                                <span class="mt-4 text-xs text-slate-400">Ketuk lagi untuk kembali</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <button onclick="prevFlashcard()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">← Sebelumnya</button>
+                        <div class="flex flex-col items-center gap-1">
+                            <span id="fc-counter" class="text-xs font-bold text-slate-600 dark:text-slate-400">Kartu 1 / 5</span>
+                            <div id="fc-dots" class="flex gap-1"></div>
+                        </div>
+                        <button onclick="nextFlashcard()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand text-white hover:bg-brand-dark transition-colors">Berikutnya →</button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Quiz -->
+                <div id="modal-tab-quiz" class="hidden space-y-4">
+                    <div class="bg-gradient-to-br from-slate-50 to-brand-light/30 dark:from-slate-800 dark:to-slate-800/50 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span id="quiz-progress" class="text-xs font-bold text-brand">Soal 1 dari 3</span>
+                            <span id="quiz-score-badge" class="text-xs font-semibold bg-white dark:bg-slate-900 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">Skor: 0</span>
+                        </div>
+
+                        <!-- Quiz progress dots -->
+                        <div id="quiz-dots" class="flex justify-center gap-2"></div>
+
+                        <p id="quiz-question" class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white text-center">Pertanyaan kuis...</p>
+                        <div id="quiz-options" class="space-y-2"></div>
+                        <div id="quiz-feedback" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: PDF -->
+                <div id="modal-tab-pdf" class="hidden space-y-3">
+                    <div id="pdf-viewer-container" class="hidden space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-200 dark:border-slate-700">
+                            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate max-w-[200px]" id="pdf-filename-label">Dokumen.pdf</span>
+                            <div class="flex items-center gap-2">
+                                <a id="pdf-fullscreen-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:border-brand transition-colors">Layar Penuh</a>
+                                <a id="pdf-download-link" href="#" download class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand text-white hover:bg-brand-dark transition-colors">Unduh PDF</a>
+                            </div>
+                        </div>
+                        <div class="w-full h-[360px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+                            <iframe id="modal-pdf-frame" class="w-full h-full border-0" title="Pratinjau PDF"></iframe>
+                        </div>
+                    </div>
+
+                    <div id="pdf-empty-state" class="text-center py-10 px-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-brand-light dark:bg-brand/20 text-brand flex items-center justify-center text-2xl">📄</div>
+                        <h4 class="font-display font-bold text-sm sm:text-base text-slate-900 dark:text-white">File PDF Belum Terpasang</h4>
+                        <p class="text-xs text-slate-500 max-w-sm mx-auto mt-1 mb-4">Unggah file PDF e-book ini atau tempel tautan Google Drive agar bisa langsung dibaca di layar.</p>
+                        <button id="empty-upload-pdf-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand text-white hover:bg-brand-dark shadow-md shadow-brand/30">+ Pasang File PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-4 sm:px-5 py-3 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 flex items-center gap-1.5">
+                    <span>💬 Konsultasi E-Book ini via WA</span>
+                </a>
+                <div class="flex items-center gap-2">
+                    <button id="close-modal-footer-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">Tutup</button>
+                    <button id="modal-buy-btn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-brand to-purple-500 hover:from-brand-dark hover:to-purple-600 shadow-md shadow-brand/30 hover:shadow-lg transition-all">Baca PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== FILE MANAGER ===================== -->
+    <div id="file-manager-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-100 dark:border-slate-800 flex flex-col max-h-[90vh]">
+            <div class="bg-gradient-to-r from-slate-50 to-brand-light/40 dark:from-slate-800 dark:to-brand/10 px-5 py-4 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-brand bg-brand-light dark:bg-brand/20 px-2.5 py-0.5 rounded-full">Pengelola File</span>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1">Pasang PDF &amp; Suara (MP3)</h3>
+                </div>
+                <button onclick="closeFileManager()" class="w-9 h-9 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-200 hover:text-slate-800 hover:rotate-90 transition-all">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">1. Pilih E-Book</label>
+                    <select id="fm-book-select" onchange="loadBookFilesToForm()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 px-3.5 py-2.5 text-sm bg-white dark:bg-slate-800 dark:text-white focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"></select>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+                    <label class="block text-xs font-bold text-slate-800 dark:text-slate-200">2. Dokumen PDF</label>
+                    <input type="file" id="fm-pdf-file" accept="application/pdf" class="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand file:text-white hover:file:bg-brand-dark cursor-pointer">
+                    <input type="url" id="fm-pdf-url" placeholder="Atau tempel link PDF / Google Drive..." class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-xs bg-white dark:bg-slate-900 dark:text-white">
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2">
+                    <label class="block text-xs font-bold text-slate-800 dark:text-slate-200">3. File Audio (MP3/WAV)</label>
+                    <input type="file" id="fm-audio-file" accept="audio/*" class="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand file:text-white hover:file:bg-brand-dark cursor-pointer">
+                    <input type="url" id="fm-audio-url" placeholder="Atau tempel link file MP3..." class="w-full rounded-lg border border-slate-300 dark:border-slate-600 px-3 py-2 text-xs bg-white dark:bg-slate-900 dark:text-white">
+                </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-700 flex justify-end gap-2">
+                <button onclick="closeFileManager()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600">Batal</button>
+                <button onclick="saveBookFiles()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-brand to-purple-500 hover:from-brand-dark hover:to-purple-600 shadow-md shadow-brand/30">Simpan File</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== TOAST ===================== -->
+    <div id="toast-notification" class="fixed bottom-5 left-1/2 -translate-x-1/2 sm:left-5 sm:translate-x-0 z-[60] bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-[90vw] sm:max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-brand/20 text-brand flex items-center justify-center shrink-0">
+            <span id="toast-icon">✓</span>
+        </div>
+        <div class="min-w-0">
+            <p id="toast-title" class="text-xs sm:text-sm font-bold truncate">Berhasil</p>
+            <p id="toast-desc" class="text-[11px] opacity-80 truncate">Perubahan disimpan.</p>
+        </div>
+    </div>
+
+    <!-- Confetti container -->
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-[100] overflow-hidden"></div>
+
+    <!-- ===================== SCRIPT ===================== -->
+    <script>
+        // ============================================================
+        // KONFIGURASI
+        // ============================================================
+        const ADMIN_WA_NUMBER = "6281234567890";
+
+        const ebooksData = [
+            {
+                id: 1, title: "English Grammar Dasar", category: "Grammar", pages: 124, badge: "Fondasi Utama",
+                pdfUrl: "", pdfName: "", audioUrl: "", audioName: "",
+                accentColor: "bg-gradient-to-br from-sky-400 to-sky-600",
+                lightBg: "bg-sky-50", textColor: "text-sky-600",
+                description: "Pahami 16 tenses inti dan penyusunan kalimat bahasa Inggris dengan rumus visual yang mudah diingat.",
+                previewVocab: [
+                    { en: "She goes to work every morning.", id: "Dia (pr) pergi bekerja setiap pagi." },
+                    { en: "I am currently learning English.", id: "Saya sedang belajar bahasa Inggris saat ini." },
+                    { en: "They have finished the project.", id: "Mereka telah menyelesaikan proyek tersebut." },
+                    { en: "Could you please explain that again?", id: "Bisakah Anda menjelaskan hal itu lagi?" },
+                    { en: "If it rains, we will stay inside.", id: "Jika hujan turun, kita akan tetap di dalam." }
+                ],
+                quiz: [
+                    { q: "Manakah kalimat Simple Present Tense yang benar?", opts: ["She go to work every day.", "She goes to work every day.", "She going to work every day."], ans: 1 },
+                    { q: "Arti dari 'They have finished the project' adalah...", opts: ["Mereka sedang mengerjakan proyek.", "Mereka akan menyelesaikan proyek.", "Mereka telah menyelesaikan proyek."], ans: 2 }
+                ]
+            },
+            {
+                id: 2, title: "Percakapan Sehari-hari", category: "Percakapan", pages: 140, badge: "Paling Populer",
+                pdfUrl: "", pdfName: "", audioUrl: "", audioName: "",
+                accentColor: "bg-gradient-to-br from-brand to-sky-500",
+                lightBg: "bg-[#EAF5FE]", textColor: "text-[#2D85CE]",
+                description: "Dialog natural untuk perkenalan, berbelanja, menanyakan arah, hingga obrolan santai sehari-hari.",
+                previewVocab: [
+                    { en: "How's it going? What have you been up to?", id: "Apa kabar? Sedang sibuk apa akhir-akhir ini?" },
+                    { en: "I'm just looking around, thank you.", id: "Saya hanya melihat-lihat saja, terima kasih." },
+                    { en: "Could you point me toward the nearest station?", id: "Bisakah Anda menunjukkan arah ke stasiun terdekat?" },
+                    { en: "That sounds like a great idea!", id: "Kedengarannya seperti ide yang bagus!" },
+                    { en: "Sorry to bother you, do you have a minute?", id: "Maaf mengganggu, apakah Anda punya waktu sebentar?" }
+                ],
+                quiz: [
+                    { q: "Apa respons sopan saat pelayan toko bertanya jika Anda hanya melihat-lihat?", opts: ["I don't buy anything.", "I'm just looking around, thank you.", "Go away please."], ans: 1 },
+                    { q: "Ungkapan untuk meminta waktu seseorang dengan sopan adalah...", opts: ["Do you have a minute?", "Give me your time!", "What time is it?"], ans: 0 }
+                ]
+            },
+            {
+                id: 3, title: "Bahasa Inggris Kerja Perhotelan & Restoran", category: "Kerja Luar Negeri", pages: 165, badge: "Siap Kerja",
+                pdfUrl: "", pdfName: "", audioUrl: "", audioName: "",
+                accentColor: "bg-gradient-to-br from-blue-500 to-indigo-600",
+                lightBg: "bg-blue-50", textColor: "text-blue-700",
+                description: "Panduan komunikasi front office, housekeeping, waiter/waitress, dan penanganan keluhan tamu hotel.",
+                previewVocab: [
+                    { en: "Welcome to our hotel. May I check your reservation?", id: "Selamat datang di hotel kami. Boleh saya periksa reservasi Anda?" },
+                    { en: "Would you like a table by the window?", id: "Apakah Anda ingin meja di dekat jendela?" },
+                    { en: "Are you ready to order, or do you need more time?", id: "Apakah Anda sudah siap memesan, atau butuh waktu lagi?" },
+                    { en: "I sincerely apologize for the inconvenience.", id: "Saya mohon maaf sebesar-besarnya atas ketidaknyamanan ini." },
+                    { en: "Housekeeping will refresh your room shortly.", id: "Petugas kebersihan akan segera merapikan kamar Anda." }
+                ],
+                quiz: [
+                    { q: "Kalimat paling profesional saat meminta maaf atas keluhan tamu hotel adalah...", opts: ["Sorry my mistake.", "I sincerely apologize for the inconvenience.", "It is not my fault."], ans: 1 },
+                    { q: "Bagaimana menawarkan meja dekat jendela kepada tamu restoran?", opts: ["Sit near window.", "Would you like a table by the window?", "Window table is empty."], ans: 1 }
+                ]
+            },
+            {
+                id: 4, title: "Bahasa Inggris Perawat Lansia / Caregiver", category: "Kerja Luar Negeri", pages: 152, badge: "Spesialis Caregiver",
+                pdfUrl: "", pdfName: "", audioUrl: "", audioName: "",
+                accentColor: "bg-gradient-to-br from-cyan-500 to-teal-600",
+                lightBg: "bg-cyan-50", textColor: "text-cyan-700",
+                description: "Komunikasi empatik mendampingi lansia, istilah kesehatan harian, jadwal obat, dan situasi darurat.",
+                previewVocab: [
+                    { en: "Good morning, how did you sleep last night?", id: "Selamat pagi, bagaimana tidur Anda semalam?" },
+                    { en: "It's time to take your morning medication.", id: "Sudah waktunya meminum obat pagi Anda." },
+                    { en: "Please hold onto my arm while we walk.", id: "Silakan berpegangan pada lengan saya saat kita berjalan." },
+                    { en: "Are you feeling any pain or dizziness right now?", id: "Apakah Anda merasakan nyeri atau pusing sekarang?" },
+                    { en: "Let me help you adjust the pillow.", id: "Mari saya bantu atur posisi bantalnya." }
+                ],
+                quiz: [
+                    { q: "Apa arti dari 'Are you feeling any dizziness?'", opts: ["Apakah Anda merasa lapar?", "Apakah Anda merasa pusing?", "Apakah Anda ingin tidur?"], ans: 1 },
+                    { q: "Kalimat untuk mengingatkan lansia minum obat pagi adalah...", opts: ["Drink your medicine now.", "It's time to take your morning medication.", "Eat this pill."], ans: 1 }
+                ]
+            },
+            {
+                id: 5, title: "Kosakata Praktis di Luar Negeri", category: "Percakapan", pages: 110, badge: "Wajib Punya",
+                pdfUrl: "", pdfName: "", audioUrl: "", audioName: "",
+                accentColor: "bg-gradient-to-br from-indigo-500 to-purple-600",
+                lightBg: "bg-indigo-50", textColor: "text-indigo-700",
+                description: "Kosakata penting di bandara, imigrasi, transportasi umum, bank, hingga klinik kesehatan luar negeri.",
+                previewVocab: [
+                    { en: "Boarding pass & Baggage claim", id: "Kartu naik pesawat & Pengambilan bagasi" },
+                    { en: "I am here for work purposes.", id: "Saya ke sini untuk tujuan bekerja. (Di Imigrasi)" },
+                    { en: "Where can I top up my transit card?", id: "Di mana saya bisa mengisi ulang kartu transportasi?" },
+                    { en: "Do you accept contactless payment?", id: "Apakah Anda menerima pembayaran nontunai/tap?" },
+                    { en: "I need to see a general practitioner.", id: "Saya perlu memeriksakan diri ke dokter umum." }
+                ],
+                quiz: [
+                    { q: "Istilah bahasa Inggris untuk tempat pengambilan bagasi di bandara adalah...", opts: ["Boarding gate", "Baggage claim", "Customs office"], ans: 1 },
+                    { q: "Jika ingin mengisi saldo kartu kereta/bus, kita bertanya...", opts: ["Where can I top up my transit card?", "Where is the train driver?", "How much is this bus?"], ans: 0 }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // STATE
+        // ============================================================
+        let currentCategory = "Semua";
+        let searchQuery = "";
+        let filteredBooks = [...ebooksData];
+        let currentIndex = 0;
+        let itemsPerView = 1;
+        let activeModalBookId = null;
+        let currentPlaybackRate = 1.0;
+        let fcIndex = 0;
+        let fcFlipped = false;
+        let quizIndex = 0;
+        let quizScore = 0;
+        let speakIndex = 0;
+        let vocabFontStep = 0;
+        let karaokeCancelled = false;
+
+        // Persistensi
+        const storage = {
+            get(k, def) { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(def)); } catch { return def; } },
+            set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+        };
+
+        let userProgress = storage.get("engbook_progress_v3", {});
+        let userAchievements = storage.get("engbook_achievements", {});
+        let userFavorites = storage.get("engbook_favorites", []);
+        let userStats = storage.get("engbook_stats", { totalScore: 0, speechPasses: 0 });
+
+        // ============================================================
+        // STREAK & STATS
+        // ============================================================
+        function checkStreak() {
+            const today = new Date().toDateString();
+            const lastVisit = localStorage.getItem("engbook_last_visit");
+            let streak = parseInt(localStorage.getItem("engbook_streak") || "0");
+            if (lastVisit !== today) {
+                const yesterday = new Date(Date.now() - 86400000).toDateString();
+                streak = lastVisit === yesterday ? streak + 1 : 1;
+                localStorage.setItem("engbook_streak", String(streak));
+                localStorage.setItem("engbook_last_visit", today);
+            }
+            return Math.max(streak, 1);
+        }
+
+        function updateProgressStats() {
+            const completed = ebooksData.filter(b => userProgress[b.id]?.completed).length;
+            const total = ebooksData.length;
+            const streak = checkStreak();
+
+            document.getElementById("stat-completed-count").textContent = `${completed}/${total}`;
+            document.getElementById("stat-streak-count").textContent = streak;
+            document.getElementById("stat-total-score").textContent = userStats.totalScore || 0;
+
+            // Update SVG ring
+            const ring = document.getElementById("ring-completed");
+            if (ring) {
+                const circumference = 97.4;
+                const offset = circumference - (completed / total) * circumference;
+                ring.style.strokeDashoffset = offset;
+            }
+        }
+
+        // ============================================================
+        // ACHIEVEMENTS
+        // ============================================================
+        function unlockAchievement(key, title, desc, icon = "🏆") {
+            if (userAchievements[key]) return;
+            userAchievements[key] = Date.now();
+            storage.set("engbook_achievements", userAchievements);
+            showToast(title, desc, icon);
+        }
+
+        function checkAchievements() {
+            const completedCount = ebooksData.filter(b => userProgress[b.id]?.completed).length;
+            if (completedCount >= 1) unlockAchievement("first_quiz", "Pencapaian Pertama!", "Modul pertama lulus kuis", "🥇");
+            if (completedCount >= 3) unlockAchievement("three_quizzes", "Rajin Belajar!", "3 modul lulus kuis", "🥈");
+            if (completedCount >= 5) unlockAchievement("all_quizzes", "Master Bahasa Inggris!", "Semua 5 modul lulus kuis", "👑");
+            if (userStats.speechPasses >= 1) unlockAchievement("first_speech", "Pelafalan Baik!", "Skor bicara pertama ≥70%", "🎤");
+            if (userStats.speechPasses >= 5) unlockAchievement("native_speaker", "Native Speaker!", "5x pelafalan ≥70%", "🌟");
+            if (userStats.totalScore >= 500) unlockAchievement("score_500", "Kolektor Poin!", "Total poin mencapai 500", "💎");
+        }
+
+        // ============================================================
+        // DARK MODE
+        // ============================================================
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle("dark");
+            document.getElementById("theme-icon").textContent = isDark ? "☀️" : "🌙";
+            localStorage.setItem("engbook_theme", isDark ? "dark" : "light");
+        }
+        if (localStorage.getItem("engbook_theme") === "dark") {
+            document.documentElement.classList.add("dark");
+            document.getElementById("theme-icon").textContent = "☀️";
+        }
+
+        // ============================================================
+        // FONT SIZE CONTROL
+        // ============================================================
+        function changeVocabFontSize(delta) {
+            vocabFontStep = Math.max(-1, Math.min(2, vocabFontStep + delta));
+            const tbody = document.getElementById("modal-vocab-body");
+            const sizeClasses = ["text-xs", "text-xs sm:text-sm", "text-sm sm:text-base", "text-base sm:text-lg"];
+            tbody.className = `divide-y divide-slate-200 dark:divide-slate-700 text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 ${sizeClasses[vocabFontStep + 1]}`;
+        }
+
+        // ============================================================
+        // DOM
+        // ============================================================
+        const track = document.getElementById("carousel-track");
+        const dotsContainer = document.getElementById("carousel-dots");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const mobilePrevBtn = document.getElementById("mobile-prev-btn");
+        const mobileNextBtn = document.getElementById("mobile-next-btn");
+        const slideCounter = document.getElementById("slide-counter");
+        const mobileSlideCounter = document.getElementById("mobile-slide-counter");
+        const viewport = document.getElementById("carousel-viewport");
+
+        function updateItemsPerView() {
+            const w = window.innerWidth;
+            itemsPerView = w >= 1024 ? 3 : w >= 640 ? 2 : 1;
+        }
+
+        function applyFilters() {
+            filteredBooks = ebooksData.filter(book => {
+                const matchCat = currentCategory === "Semua" || book.category === currentCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchQuery = !q || book.title.toLowerCase().includes(q) || book.description.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+            currentIndex = 0;
+            renderCarousel();
+        }
+
+        let searchDebounce;
+        function handleSearch(val) {
+            searchQuery = val;
+            const d = document.getElementById("search-input-desktop");
+            const m = document.getElementById("search-input-mobile");
+            if (d && d.value !== val) d.value = val;
+            if (m && m.value !== val) m.value = val;
+            const clearBtn = document.getElementById("clear-search-btn");
+            if (clearBtn) clearBtn.classList.toggle("hidden", !val);
+
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(applyFilters, 180);
+        }
+
+        function clearSearch() {
+            searchQuery = "";
+            document.getElementById("search-input-desktop").value = "";
+            const mobileInput = document.getElementById("search-input-mobile");
+            if (mobileInput) mobileInput.value = "";
+            document.getElementById("clear-search-btn").classList.add("hidden");
+            applyFilters();
+        }
+
+        function scrollToCarousel() {
+            document.getElementById("carousel-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        // ============================================================
+        // CAROUSEL RENDER
+        // ============================================================
+        function renderCarousel() {
+            updateItemsPerView();
+            track.innerHTML = "";
+            const emptyState = document.getElementById("empty-search-state");
+
+            if (filteredBooks.length === 0) {
+                emptyState.classList.remove("hidden");
+                dotsContainer.innerHTML = "";
+                slideCounter.textContent = "0 / 0";
+                mobileSlideCounter.textContent = "Geser kartu • 0/0";
+                track.style.transform = "translateX(0%)";
+                prevBtn.disabled = nextBtn.disabled = mobilePrevBtn.disabled = mobileNextBtn.disabled = true;
+                return;
+            } else {
+                emptyState.classList.add("hidden");
+            }
+
+            filteredBooks.forEach((book, idx) => {
+                const slide = document.createElement("div");
+                slide.className = "shrink-0 px-2.5 box-border";
+                slide.style.width = `${100 / itemsPerView}%`;
+                const isCompleted = userProgress[book.id]?.completed;
+                const isFav = userFavorites.includes(book.id);
+
+                slide.innerHTML = `
+                    <article class="card-glow bg-white dark:bg-slate-900 rounded-3xl border ${isCompleted ? 'border-emerald-400/70' : 'border-slate-200/90 dark:border-slate-800'} p-5 sm:p-6 shadow-sm flex flex-col h-full justify-between group animate-fade-up" style="animation-delay: ${idx * 60}ms">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${book.lightBg} dark:bg-slate-800 ${book.textColor}">${book.category}</span>
+                                <button onclick="toggleFavorite(${book.id}, event)" aria-label="Tandai favorit" class="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition-all hover:scale-110 ${isFav ? 'text-rose-500 border-rose-200 dark:border-rose-800' : 'text-slate-400 hover:text-rose-500'}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Book Cover 3D -->
+                            <div class="rounded-2xl ${book.lightBg} dark:bg-slate-800 p-4 mb-5 flex items-center gap-4 border border-slate-100 dark:border-slate-700 book-3d">
+                                <div class="book-3d-inner w-14 h-20 rounded-xl ${book.accentColor} text-white flex flex-col items-center justify-center p-2.5 shadow-xl shadow-slate-900/20 shrink-0 relative overflow-hidden">
+                                    <div class="absolute left-0 top-0 bottom-0 w-1 bg-black/25"></div>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 mb-1 relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                                    </svg>
+                                    <span class="text-[9px] font-extrabold uppercase tracking-wider relative z-10">E-Book</span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-0.5">${book.badge}</span>
+                                    <h2 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug line-clamp-2">${book.title}</h2>
+                                    <div class="flex items-center gap-2 mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+                                        <span>📖 ${book.pages} hal</span>
+                                        <span>•</span>
+                                        <span>${isCompleted ? '✅ Lulus' : `#${String(book.id).padStart(2, '0')}`}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 dark:text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">${book.description}</p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-4">
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🎧 Audio</span>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">🎙️ Cek Bicara</span>
+                                <span class="text-[11px] font-medium px-2.5 py-1 rounded-lg ${book.pdfUrl ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 font-semibold' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                                    ${book.pdfUrl ? '✅ PDF Siap' : '📄 PDF'}
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                <button onclick="openPreviewModal(${book.id}, 'vocab')" class="shimmer-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-brand-dark dark:text-brand bg-brand-light dark:bg-brand/20 hover:bg-brand hover:text-white transition-all">Mulai Belajar</button>
+                                <button onclick="openPreviewModal(${book.id}, 'pdf')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold text-white bg-slate-900 dark:bg-gradient-to-r dark:from-brand dark:to-purple-500 hover:bg-brand dark:hover:from-brand-dark dark:hover:to-purple-600 transition-all">Baca PDF</button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                track.appendChild(slide);
+            });
+
+            const maxIndex = Math.max(0, filteredBooks.length - itemsPerView);
+            if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+            renderDots();
+            updateCarouselPosition();
+        }
+
+        function toggleFavorite(bookId, event) {
+            event.stopPropagation();
+            const idx = userFavorites.indexOf(bookId);
+            if (idx >= 0) {
+                userFavorites.splice(idx, 1);
+                showToast("Dihapus dari Favorit", "E-book tidak lagi ditandai", "☆");
+            } else {
+                userFavorites.push(bookId);
+                showToast("Ditambahkan ke Favorit", "E-book ditandai sebagai favorit", "♥");
+            }
+            storage.set("engbook_favorites", userFavorites);
+            renderCarousel();
+        }
+
+        function renderDots() {
+            dotsContainer.innerHTML = "";
+            const totalPositions = Math.max(1, filteredBooks.length - itemsPerView + 1);
+            for (let i = 0; i < totalPositions; i++) {
+                const dot = document.createElement("button");
+                dot.setAttribute("aria-label", `Slide ${i + 1}`);
+                dot.className = `h-2 rounded-full transition-all duration-300 ${i === currentIndex ? "w-8 bg-brand" : "w-2 bg-slate-300 hover:bg-slate-400"}`;
+                dot.onclick = () => { currentIndex = i; updateCarouselPosition(); };
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateCarouselPosition() {
+            const maxIndex = Math.max(0, filteredBooks.length - itemsPerView);
+            currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+            track.style.transform = `translateX(-${currentIndex * (100 / itemsPerView)}%)`;
+
+            Array.from(dotsContainer.children).forEach((dot, idx) => {
+                dot.className = idx === currentIndex
+                    ? "h-2 w-8 rounded-full bg-brand transition-all duration-300"
+                    : "h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300";
+            });
+
+            const totalPositions = Math.max(1, filteredBooks.length - itemsPerView + 1);
+            slideCounter.textContent = `${currentIndex + 1} / ${totalPositions}`;
+            mobileSlideCounter.textContent = `Geser kartu • ${currentIndex + 1}/${totalPositions}`;
+
+            const atStart = currentIndex === 0;
+            const atEnd = currentIndex >= maxIndex;
+            prevBtn.disabled = mobilePrevBtn.disabled = atStart;
+            nextBtn.disabled = mobileNextBtn.disabled = atEnd;
+        }
+
+        function goPrev() { if (currentIndex > 0) { currentIndex--; updateCarouselPosition(); } }
+        function goNext() {
+            const maxIndex = Math.max(0, filteredBooks.length - itemsPerView);
+            if (currentIndex < maxIndex) { currentIndex++; updateCarouselPosition(); }
+        }
+
+        prevBtn.onclick = goPrev;
+        nextBtn.onclick = goNext;
+        mobilePrevBtn.onclick = goPrev;
+        mobileNextBtn.onclick = goNext;
+
+        // Filters
+        const INACTIVE_FILTER_CLASS = "filter-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand hover:text-brand";
+        const ACTIVE_FILTER_CLASS = "filter-btn active shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brand text-white shadow-md shadow-brand/30";
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                currentCategory = btn.getAttribute("data-category");
+                document.querySelectorAll(".filter-btn").forEach(b => {
+                    b.className = b === btn ? ACTIVE_FILTER_CLASS : INACTIVE_FILTER_CLASS;
+                });
+                applyFilters();
+            });
+        });
+
+        // Touch Swipe
+        let touchStartX = 0, touchStartY = 0, touchMoved = false;
+        viewport.addEventListener("touchstart", e => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+            touchMoved = false;
+        }, { passive: true });
+        viewport.addEventListener("touchmove", () => { touchMoved = true; }, { passive: true });
+        viewport.addEventListener("touchend", e => {
+            if (!touchMoved) return;
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
+            dx < 0 ? goNext() : goPrev();
+        }, { passive: true });
+
+        // ============================================================
+        // MODAL TABS
+        // ============================================================
+        function switchModalTab(tabName) {
+            ["vocab", "speak", "flashcard", "quiz", "pdf"].forEach(t => {
+                document.getElementById(`modal-tab-${t}`).classList.toggle("hidden", t !== tabName);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    btn.classList.add("border-brand", "text-brand");
+                    btn.classList.remove("border-transparent", "text-slate-500", "dark:text-slate-400");
+                } else {
+                    btn.classList.remove("border-brand", "text-brand");
+                    btn.classList.add("border-transparent", "text-slate-500", "dark:text-slate-400");
+                }
+            });
+        }
+
+        // ============================================================
+        // AUDIO: SPEED & TTS KARAOKE
+        // ============================================================
+        function setAudioSpeed(rate) {
+            currentPlaybackRate = rate;
+            const player = document.getElementById("modal-audio-player");
+            if (player) player.playbackRate = rate;
+
+            const activeClass = "px-1.5 py-0.5 rounded text-[10px] font-semibold bg-brand text-white";
+            const inactiveClass = "px-1.5 py-0.5 rounded text-[10px] font-semibold text-slate-600 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600";
+            const map = { "0.5": "speed-05", "0.75": "speed-075", "1": "speed-10", "1.25": "speed-125" };
+            Object.entries(map).forEach(([val, id]) => {
+                const el = document.getElementById(id);
+                if (el) el.className = Math.abs(parseFloat(val) - rate) < 0.01 ? activeClass : inactiveClass;
+            });
+        }
+
+        function speakEnglishText(text, rowIndex = -1, onEndCallback = null) {
+            if (!("speechSynthesis" in window)) return;
+            window.speechSynthesis.cancel();
+            highlightVocabRow(rowIndex);
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = "en-US";
+            u.rate = currentPlaybackRate;
+            u.onend = () => {
+                if (rowIndex >= 0 && !onEndCallback) highlightVocabRow(-1);
+                if (onEndCallback) onEndCallback();
+            };
+            window.speechSynthesis.speak(u);
+        }
+
+        function highlightVocabRow(rowIndex) {
+            const tbody = document.getElementById("modal-vocab-body");
+            if (!tbody) return;
+            tbody.querySelectorAll("tr").forEach((tr, idx) => {
+                if (idx === rowIndex) {
+                    tr.classList.add("bg-brand-light", "dark:bg-brand/25");
+                } else {
+                    tr.classList.remove("bg-brand-light", "dark:bg-brand/25");
+                }
+            });
+        }
+
+        function playAllVocabKaraoke() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book) return;
+            karaokeCancelled = false;
+            showToast("Mode Sorot Teks", "Membacakan kalimat berurutan...", "🔊");
+
+            let idx = 0;
+            function playNext() {
+                if (karaokeCancelled || idx >= book.previewVocab.length) {
+                    highlightVocabRow(-1);
+                    return;
+                }
+                speakEnglishText(book.previewVocab[idx].en, idx, () => {
+                    idx++;
+                    setTimeout(playNext, 350);
+                });
+            }
+            playNext();
+        }
+
+        // ============================================================
+        // SPEECH PRACTICE
+        // ============================================================
+        function renderSpeakPractice() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book) return;
+            const item = book.previewVocab[speakIndex];
+            document.getElementById("speak-target-en").textContent = item.en;
+            document.getElementById("speak-target-id").textContent = item.id;
+            document.getElementById("speak-counter").textContent = `${speakIndex + 1} / ${book.previewVocab.length}`;
+            document.getElementById("speech-result-box").classList.add("hidden");
+        }
+
+        function changeSpeakPhrase(delta) {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book) return;
+            speakIndex = (speakIndex + delta + book.previewVocab.length) % book.previewVocab.length;
+            renderSpeakPractice();
+        }
+
+        function listenTargetPhrase() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (book) speakEnglishText(book.previewVocab[speakIndex].en);
+        }
+
+        function startSpeechCheck() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const resultBox = document.getElementById("speech-result-box");
+            const heardEl = document.getElementById("speech-heard-text");
+            const scoreEl = document.getElementById("speech-score-text");
+            const micBtn = document.getElementById("mic-record-btn");
+            const waveform = document.getElementById("waveform");
+
+            if (!SpeechRecognition) {
+                resultBox.className = "p-3.5 rounded-xl text-xs text-left bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-200 block";
+                heardEl.textContent = "Browser Anda belum mendukung fitur pengenalan suara mikrofon.";
+                scoreEl.textContent = "Gunakan Google Chrome di HP Android atau Desktop untuk mencoba fitur ini.";
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = "en-US";
+            recognition.interimResults = false;
+
+            micBtn.innerHTML = `<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>Mendengarkan...</span>`;
+            micBtn.classList.add("mic-recording", "relative");
+            waveform.classList.remove("hidden");
+            waveform.classList.add("flex");
+            resultBox.classList.add("hidden");
+
+            recognition.start();
+
+            recognition.onresult = (event) => {
+                const spoken = event.results[0][0].transcript;
+                const target = document.getElementById("speak-target-en").textContent;
+                const clean = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, "").trim().split(/\s+/).filter(Boolean);
+                const targetWords = clean(target);
+                const spokenWords = clean(spoken);
+                const matched = targetWords.filter(w => spokenWords.includes(w)).length;
+                const accuracy = targetWords.length ? Math.round((matched / targetWords.length) * 100) : 0;
+
+                heardEl.textContent = `Terdengar: "${spoken}"`;
+                if (accuracy >= 70) {
+                    resultBox.className = "p-3.5 rounded-xl text-xs text-left bg-emerald-50 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-200 block animate-scale-in";
+                    scoreEl.textContent = `✅ Bagus sekali! Kemiripan pengucapan: ${accuracy}%`;
+                    userStats.speechPasses = (userStats.speechPasses || 0) + 1;
+                    storage.set("engbook_stats", userStats);
+                    checkAchievements();
+                    updateProgressStats();
+                } else {
+                    resultBox.className = "p-3.5 rounded-xl text-xs text-left bg-sky-50 dark:bg-sky-900/30 text-sky-900 dark:text-sky-200 block animate-scale-in";
+                    scoreEl.textContent = `💡 Kemiripan ${accuracy}%. Coba dengarkan contoh lalu ulangi perlahan.`;
+                }
+            };
+
+            recognition.onerror = () => {
+                resultBox.className = "p-3.5 rounded-xl text-xs text-left bg-rose-50 dark:bg-rose-900/30 text-rose-800 dark:text-rose-200 block";
+                heardEl.textContent = "Suara tidak terdeteksi atau izin mikrofon ditolak.";
+                scoreEl.textContent = "Pastikan izin mikrofon aktif lalu coba lagi.";
+            };
+
+            recognition.onend = () => {
+                micBtn.innerHTML = `<span>🎙️ Mulai Bicara</span>`;
+                micBtn.classList.remove("mic-recording", "relative");
+                waveform.classList.add("hidden");
+                waveform.classList.remove("flex");
+            };
+        }
+
+        // ============================================================
+        // FLASHCARD
+        // ============================================================
+        function renderFlashcard() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book) return;
+            const item = book.previewVocab[fcIndex];
+            fcFlipped = false;
+            document.getElementById("flashcard-inner").classList.remove("rotate-y-180");
+            document.getElementById("fc-en-text").textContent = item.en;
+            document.getElementById("fc-id-text").textContent = item.id;
+            document.getElementById("fc-counter").textContent = `Kartu ${fcIndex + 1} / ${book.previewVocab.length}`;
+
+            const dots = document.getElementById("fc-dots");
+            dots.innerHTML = "";
+            book.previewVocab.forEach((_, i) => {
+                const d = document.createElement("span");
+                d.className = `w-1.5 h-1.5 rounded-full transition-all ${i === fcIndex ? "bg-brand w-4" : "bg-slate-300 dark:bg-slate-700"}`;
+                dots.appendChild(d);
+            });
+        }
+
+        function flipFlashcard() {
+            fcFlipped = !fcFlipped;
+            document.getElementById("flashcard-inner").classList.toggle("rotate-y-180", fcFlipped);
+        }
+
+        function speakCurrentFlashcard() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (book) speakEnglishText(book.previewVocab[fcIndex].en);
+        }
+
+        function nextFlashcard() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book) return;
+            fcIndex = (fcIndex + 1) % book.previewVocab.length;
+            renderFlashcard();
+        }
+
+        function prevFlashcard() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book) return;
+            fcIndex = (fcIndex - 1 + book.previewVocab.length) % book.previewVocab.length;
+            renderFlashcard();
+        }
+
+        // ============================================================
+        // QUIZ
+        // ============================================================
+        function renderQuiz() {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book || !book.quiz || book.quiz.length === 0) return;
+            if (quizIndex < 0 || quizIndex >= book.quiz.length) quizIndex = 0;
+
+            const qItem = book.quiz[quizIndex];
+            document.getElementById("quiz-progress").textContent = `Soal ${quizIndex + 1} dari ${book.quiz.length}`;
+            document.getElementById("quiz-score-badge").textContent = `Skor: ${quizScore}`;
+            document.getElementById("quiz-question").textContent = qItem.q;
+
+            // Quiz progress dots
+            const dots = document.getElementById("quiz-dots");
+            dots.innerHTML = "";
+            book.quiz.forEach((_, i) => {
+                const d = document.createElement("span");
+                if (i < quizIndex) d.className = "w-2 h-2 rounded-full bg-emerald-500";
+                else if (i === quizIndex) d.className = "w-6 h-2 rounded-full bg-brand transition-all";
+                else d.className = "w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-700";
+                dots.appendChild(d);
+            });
+
+            const feedback = document.getElementById("quiz-feedback");
+            feedback.classList.add("hidden");
+
+            const optsContainer = document.getElementById("quiz-options");
+            optsContainer.innerHTML = "";
+            qItem.opts.forEach((optText, i) => {
+                const btn = document.createElement("button");
+                btn.className = "w-full text-left p-3 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-brand hover:bg-brand-light/40 dark:hover:bg-brand/10 transition-all text-slate-800 dark:text-slate-100 hover:translate-x-1";
+                btn.textContent = optText;
+                btn.onclick = () => checkQuizAnswer(i, btn);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkQuizAnswer(selectedIdx, btnEl) {
+            const book = ebooksData.find(b => b.id === activeModalBookId);
+            if (!book || !book.quiz) return;
+            const qItem = book.quiz[quizIndex];
+            const feedback = document.getElementById("quiz-feedback");
+            const allBtns = document.getElementById("quiz-options").querySelectorAll("button");
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIdx === qItem.ans) {
+                quizScore += 50;
+                btnEl.classList.add("bg-emerald-50", "dark:bg-emerald-900/30", "border-emerald-500", "text-emerald-800", "dark:text-emerald-300");
+                feedback.textContent = "🎉 Tepat sekali! Jawaban Anda benar.";
+                feedback.className = "text-xs font-semibold p-3 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-200 block animate-scale-in";
+            } else {
+                btnEl.classList.add("bg-rose-50", "dark:bg-rose-900/30", "border-rose-400", "text-rose-800", "dark:text-rose-300");
+                if (allBtns[qItem.ans]) allBtns[qItem.ans].classList.add("bg-emerald-50", "dark:bg-emerald-900/30", "border-emerald-500", "text-emerald-800", "dark:text-emerald-300");
+                feedback.textContent = `Kurang tepat. Jawaban benar: "${qItem.opts[qItem.ans]}"`;
+                feedback.className = "text-xs font-semibold p-3 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200 block animate-scale-in";
+            }
+
+            document.getElementById("quiz-score-badge").textContent = `Skor: ${quizScore}`;
+
+            const bookIdAtAnswer = activeModalBookId;
+            setTimeout(() => {
+                if (activeModalBookId !== bookIdAtAnswer) return;
+                if (quizIndex + 1 < book.quiz.length) {
+                    quizIndex++;
+                    renderQuiz();
+                } else {
+                    const maxScore = book.quiz.length * 50;
+                    const passed = quizScore >= maxScore;
+                    if (passed) {
+                        userProgress[book.id] = { completed: true, score: quizScore };
+                        storage.set("engbook_progress_v3", userProgress);
+                        userStats.totalScore = (userStats.totalScore || 0) + quizScore;
+                        storage.set("engbook_stats", userStats);
+                        showConfetti();
+                        setTimeout(() => {
+                            unlockAchievement(`quiz_${book.id}`, "🎉 Kuis Lulus!", `"${book.title}" — skor ${quizScore}/${maxScore}`);
+                            checkAchievements();
+                        }, 400);
+                        updateProgressStats();
+                        renderCarousel();
+                    }
+                    document.getElementById("quiz-question").textContent = passed
+                        ? `🏆 Selamat! Anda lulus modul ini dengan skor ${quizScore} / ${maxScore}!`
+                        : `Latihan Selesai! Skor Anda: ${quizScore} / ${maxScore}`;
+                    document.getElementById("quiz-options").innerHTML = `<button onclick="quizIndex=0;quizScore=0;renderQuiz()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-brand to-purple-500 text-white text-xs font-semibold hover:scale-105 transition-transform shadow-md shadow-brand/30">🔄 Ulangi Kuis</button>`;
+                    document.getElementById("quiz-feedback").classList.add("hidden");
+                    document.getElementById("quiz-dots").innerHTML = "";
+                }
+            }, 1600);
+        }
+
+        // ============================================================
+        // CONFETTI
+        // ============================================================
+        function showConfetti() {
+            const container = document.getElementById("confetti-container");
+            const colors = ["#4FA6ED", "#8B5CF6", "#10B981", "#F59E0B", "#F43F5E", "#EC4899"];
+            for (let i = 0; i < 80; i++) {
+                const el = document.createElement("div");
+                el.className = "confetti-piece";
+                el.style.left = Math.random() * 100 + "%";
+                el.style.background = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDelay = (Math.random() * 0.6) + "s";
+                el.style.animationDuration = (Math.random() * 1.2 + 1.5) + "s";
+                el.style.transform = `rotate(${Math.random() * 360}deg)`;
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 3500);
+            }
+        }
+
+        // ============================================================
+        // MODAL OPEN / CLOSE
+        // ============================================================
+        function openPreviewModal(bookId, initialTab = "vocab") {
+            const book = ebooksData.find(b => b.id === bookId);
+            if (!book) return;
+
+            activeModalBookId = book.id;
+            fcIndex = 0;
+            quizIndex = 0;
+            quizScore = 0;
+            speakIndex = 0;
+            karaokeCancelled = true;
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+            document.getElementById("modal-category").textContent = book.category;
+            document.getElementById("modal-title").textContent = book.title;
+
+            const waText = encodeURIComponent(`Halo Admin E-Book Inggrisku, saya tertarik dengan E-Book "${book.title}". Mohon info lengkapnya.`);
+            document.getElementById("modal-wa-link").href = `https://wa.me/${ADMIN_WA_NUMBER}?text=${waText}`;
+
+            // Audio setup
+            const audioPlayer = document.getElementById("modal-audio-player");
+            if (book.audioUrl) {
+                audioPlayer.src = book.audioUrl;
+                document.getElementById("html5-audio-wrapper").classList.remove("hidden");
+                document.getElementById("tts-audio-wrapper").classList.add("hidden");
+                document.getElementById("audio-source-label").textContent = `Audio: ${book.audioName || "MP3 Materi"}`;
+            } else {
+                audioPlayer.pause();
+                document.getElementById("html5-audio-wrapper").classList.add("hidden");
+                document.getElementById("tts-audio-wrapper").classList.remove("hidden");
+                document.getElementById("audio-source-label").textContent = "Suara Native Inggris Otomatis";
+            }
+
+            // PDF setup
+            const pdfBadge = document.getElementById("tab-pdf-badge");
+            if (book.pdfUrl) {
+                document.getElementById("pdf-viewer-container").classList.remove("hidden");
+                document.getElementById("pdf-empty-state").classList.add("hidden");
+                document.getElementById("modal-pdf-frame").src = book.pdfUrl;
+                document.getElementById("pdf-fullscreen-link").href = book.pdfUrl;
+                document.getElementById("pdf-download-link").href = book.pdfUrl;
+                document.getElementById("pdf-filename-label").textContent = book.pdfName || `${book.title}.pdf`;
+                pdfBadge.className = "w-2 h-2 rounded-full bg-emerald-500";
+            } else {
+                document.getElementById("pdf-viewer-container").classList.add("hidden");
+                document.getElementById("pdf-empty-state").classList.remove("hidden");
+                document.getElementById("modal-pdf-frame").src = "about:blank";
+                pdfBadge.className = "w-2 h-2 rounded-full bg-slate-300";
+            }
+
+            document.getElementById("empty-upload-pdf-btn").onclick = () => { closePreviewModal(); setTimeout(() => openFileManager(book.id), 220); };
+
+            // Populate vocab table
+            const tbody = document.getElementById("modal-vocab-body");
+            tbody.innerHTML = "";
+            book.previewVocab.forEach((item, idx) => {
+                const tr = document.createElement("tr");
+                tr.className = `${idx % 2 === 1 ? "bg-slate-50/70 dark:bg-slate-800/40" : "bg-white dark:bg-slate-900"} transition-colors`;
+                const safeText = item.en.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+                tr.innerHTML = `
+                    <td class="py-3 px-3.5 font-medium text-slate-900 dark:text-white">
+                        <div class="flex items-start justify-between gap-2">
+                            <span>${item.en}</span>
+                            <button onclick="speakEnglishText('${safeText}', ${idx})" class="shrink-0 w-7 h-7 rounded-lg bg-brand-light dark:bg-brand/20 text-brand hover:bg-brand hover:text-white flex items-center justify-center transition-colors" aria-label="Dengarkan">🔊</button>
+                        </div>
+                    </td>
+                    <td class="py-3 px-3.5 text-slate-600 dark:text-slate-300 border-l border-slate-200 dark:border-slate-700">${item.id}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            renderSpeakPractice();
+            renderFlashcard();
+            renderQuiz();
+
+            const buyBtn = document.getElementById("modal-buy-btn");
+            buyBtn.textContent = book.pdfUrl ? "Buka PDF" : "Pasang PDF";
+            buyBtn.onclick = () => book.pdfUrl ? switchModalTab("pdf") : (closePreviewModal(), setTimeout(() => openFileManager(book.id), 220));
+
+            switchModalTab(initialTab);
+
+            const modal = document.getElementById("preview-modal");
+            const card = document.getElementById("preview-modal-card");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            requestAnimationFrame(() => {
+                card.classList.remove("scale-95", "opacity-0");
+                card.classList.add("scale-100", "opacity-100");
+            });
+        }
+
+        function closePreviewModal() {
+            karaokeCancelled = true;
+            highlightVocabRow(-1);
+            const player = document.getElementById("modal-audio-player");
+            if (player) player.pause();
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            const modal = document.getElementById("preview-modal");
+            const card = document.getElementById("preview-modal-card");
+            card.classList.remove("scale-100", "opacity-100");
+            card.classList.add("scale-95", "opacity-0");
+            setTimeout(() => { modal.classList.add("hidden"); modal.classList.remove("flex"); }, 220);
+        }
+
+        document.getElementById("close-modal-btn").onclick = closePreviewModal;
+        document.getElementById("close-modal-footer-btn").onclick = closePreviewModal;
+        document.getElementById("preview-modal").addEventListener("click", (e) => {
+            if (e.target.id === "preview-modal") closePreviewModal();
+        });
+
+        // ============================================================
+        // FILE MANAGER
+        // ============================================================
+        function openFileManager(preselectId = null) {
+            const select = document.getElementById("fm-book-select");
+            select.innerHTML = "";
+            ebooksData.forEach(b => {
+                const opt = document.createElement("option");
+                opt.value = b.id;
+                opt.textContent = b.title;
+                select.appendChild(opt);
+            });
+            if (preselectId) select.value = preselectId;
+            loadBookFilesToForm();
+            const fm = document.getElementById("file-manager-modal");
+            fm.classList.remove("hidden");
+            fm.classList.add("flex");
+        }
+
+        function closeFileManager() {
+            const fm = document.getElementById("file-manager-modal");
+            fm.classList.add("hidden");
+            fm.classList.remove("flex");
+        }
+
+        function loadBookFilesToForm() {
+            const id = parseInt(document.getElementById("fm-book-select").value, 10);
+            const book = ebooksData.find(b => b.id === id);
+            if (!book) return;
+            document.getElementById("fm-pdf-file").value = "";
+            document.getElementById("fm-audio-file").value = "";
+            document.getElementById("fm-pdf-url").value = book.pdfUrl && !book.pdfUrl.startsWith("blob:") ? book.pdfUrl : "";
+            document.getElementById("fm-audio-url").value = book.audioUrl && !book.audioUrl.startsWith("blob:") ? book.audioUrl : "";
+        }
+
+        function saveBookFiles() {
+            const id = parseInt(document.getElementById("fm-book-select").value, 10);
+            const book = ebooksData.find(b => b.id === id);
+            if (!book) return;
+
+            const pdfFile = document.getElementById("fm-pdf-file").files[0];
+            const pdfUrl = document.getElementById("fm-pdf-url").value.trim();
+            const audioFile = document.getElementById("fm-audio-file").files[0];
+            const audioUrl = document.getElementById("fm-audio-url").value.trim();
+
+            if (pdfFile) { book.pdfUrl = URL.createObjectURL(pdfFile); book.pdfName = pdfFile.name; }
+            else if (pdfUrl) { book.pdfUrl = pdfUrl; book.pdfName = `${book.title}.pdf`; }
+            else { book.pdfUrl = ""; book.pdfName = ""; }
+
+            if (audioFile) { book.audioUrl = URL.createObjectURL(audioFile); book.audioName = audioFile.name; }
+            else if (audioUrl) { book.audioUrl = audioUrl; book.audioName = "Audio Materi"; }
+            else { book.audioUrl = ""; book.audioName = ""; }
+
+            closeFileManager();
+            renderCarousel();
+            showToast("File Disimpan", `PDF & Audio untuk "${book.title}" telah diperbarui.`, "✓");
+        }
+
+        // ============================================================
+        // TOAST
+        // ============================================================
+        let toastTimer;
+        function showToast(title, desc, icon = "✓") {
+            const t = document.getElementById("toast-notification");
+            document.getElementById("toast-title").textContent = title;
+            document.getElementById("toast-desc").textContent = desc;
+            document.getElementById("toast-icon").textContent = icon;
+            t.classList.remove("translate-y-24", "opacity-0");
+            t.classList.add("translate-y-0", "opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.remove("translate-y-0", "opacity-100");
+                t.classList.add("translate-y-24", "opacity-0");
+            }, 3400);
+        }
+
+        // ============================================================
+        // KEYBOARD SHORTCUTS
+        // ============================================================
+        document.addEventListener("keydown", (e) => {
+            const modalOpen = !document.getElementById("preview-modal").classList.contains("hidden");
+            const fmOpen = !document.getElementById("file-manager-modal").classList.contains("hidden");
+            const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+
+            if (e.key === "Escape") {
+                if (modalOpen) closePreviewModal();
+                if (fmOpen) closeFileManager();
+                return;
+            }
+            if (typing || modalOpen || fmOpen) return;
+
+            if (e.key === "ArrowLeft") { goPrev(); }
+            else if (e.key === "ArrowRight") { goNext(); }
+            else if (e.key === "t" || e.key === "T") { toggleDarkMode(); }
+            else if (e.key === "/") {
+                e.preventDefault();
+                const inp = document.getElementById("search-input-desktop");
+                if (inp && window.innerWidth >= 768) inp.focus();
+                else document.getElementById("search-input-mobile")?.focus();
+            }
+        });
+
+        // ============================================================
+        // RESIZE & CLICK OUTSIDE
+        // ============================================================
+        window.addEventListener("resize", () => {
+            const prev = itemsPerView;
+            updateItemsPerView();
+            if (prev !== itemsPerView) renderCarousel();
+        });
+
+        document.getElementById("file-manager-modal").addEventListener("click", (e) => {
+            if (e.target.id === "file-manager-modal") closeFileManager();
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
+        updateProgressStats();
+        checkAchievements();
+        renderCarousel();
+    </script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+</script>
+</body>
+</html>
